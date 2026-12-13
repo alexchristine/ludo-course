@@ -1,0 +1,57 @@
+[
+  {
+    "slug": "cam-tinh-dien-tu",
+    "name": "Cảm tình Điện tử",
+    "name_en": "Game Appreciation",
+    "code": "DT",
+    "instructor": "Hùng Vũ",
+    "summary": "Đọc và cảm thụ game qua lăng kính nghệ thuật, thiết kế và trải nghiệm tương tác.",
+    "cover": "img/courses/cam-tinh-dien-tu.jpg",
+    "links": [
+      {"label": "Đăng ký lớp", "url": "https://tally.so/r/zxQ41R", "primary": true},
+      {"label": "Trang giới thiệu trên ludo.school", "url": "https://www.ludo.school/p/cam-thu-game"}
+    ]
+  },
+  {
+    "slug": "cam-tinh-truyen-ke",
+    "name": "Cảm tình Truyện kể",
+    "name_en": "Appreciation of Fiction",
+    "code": "TK",
+    "instructor": "Nguyễn Hoàng Dương M.A.",
+    "summary": "Phân tích và phê bình văn học cho người làm kể chuyện trong các ngành sáng tạo.",
+    "cover": "img/courses/cam-tinh-truyen-ke.jpg",
+    "links": [
+      {"label": "Trang giới thiệu trên ludo.school", "url": "https://www.ludo.school/p/cam-tinh-truyen-ke"}
+    ]
+  },
+  {
+    "slug": "cam-tinh-thanh-am",
+    "name": "Cảm tình Thanh âm",
+    "name_en": "Game Audio Appreciation",
+    "code": "TA",
+    "instructor": "Đăng Lê",
+    "summary": "Thẩm mỹ và kỹ năng làm việc với Audio trong Game Production.",
+    "cover": "img/courses/cam-tinh-thanh-am.jpg",
+    "links": []
+  },
+  {
+    "slug": "triet-hoc-nghe-thuat",
+    "name": "Triết học Nghệ thuật",
+    "name_en": "Philosophy of Art",
+    "code": "TH",
+    "instructor": "Nguyễn Quỳnh Mây",
+    "summary": "Tư duy Triết học và Hiện sinh cho người thực hành sáng tạo trong một thời đại nhiều biến động.",
+    "cover": "img/courses/triet-hoc-nghe-thuat.jpg",
+    "links": []
+  },
+  {
+    "slug": "pixelmancy",
+    "name": "Pixelmancy: Pixel Art Class",
+    "name_en": "Pixel Art Class",
+    "code": "PX",
+    "instructor": "Trần Nhân Hậu (Pixelmancer Studio)",
+    "summary": "Lớp Pixel Art căn bản cho người chưa có nền tảng, phối hợp cùng Pixelmancer Studio.",
+    "cover": "img/courses/pixelmancy.jpg",
+    "links": []
+  }
+]
