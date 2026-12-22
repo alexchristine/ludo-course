@@ -78,9 +78,9 @@ h1{font-family:Display;font-weight:600;font-size:clamp(28px,5vw,42px);line-heigh
 
 /* certificate list */
 .certs{list-style:none;border-top:1px solid var(--line)}
-.certs a{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;padding:14px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.certs a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:12px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .certs a:hover .n{color:var(--accent-d);text-decoration:underline}
-.certs .n{font-weight:600}
+.certs .n{font-weight:400}
 .certs .m{color:var(--muted);font-size:14px;display:flex;gap:12px;align-items:baseline}
 .certs .m code{background:none;border:0;padding:0;font-size:13px;min-width:6.5em;text-align:right}
 
@@ -209,13 +209,14 @@ dialog#lb form button{font-size:34px;line-height:1;color:#fff;background:none;bo
 .num{display:inline-block;font-variant-numeric:tabular-nums;position:relative;overflow:hidden;vertical-align:bottom;white-space:nowrap}
 .num .col{display:inline-block;position:relative;height:1.25em;line-height:1.25em;width:.62em;overflow:hidden;vertical-align:bottom;text-align:center}
 .num .col span{position:absolute;left:0;right:0;top:0}
-.grp{margin-top:32px}
+.grp{margin-top:48px}
+.grp:first-child{margin-top:24px}
 .grp[hidden]{display:none}
-.gh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-family:Display;font-weight:600;font-size:18px;line-height:1.3;margin-bottom:8px}
+.gh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-family:Display;font-weight:600;font-size:22px;line-height:1.3;margin-bottom:12px}
 .gc{font-family:BVP;font-weight:400;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 details.grp{margin-top:0;border-top:1px solid var(--line)}
 details.grp:last-child{border-bottom:1px solid var(--line)}
-details.grp summary{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;cursor:pointer;list-style:none;font-family:Display;font-weight:600;font-size:17px}
+details.grp summary{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;cursor:pointer;list-style:none;font-family:Display;font-weight:600;font-size:20px}
 details.grp summary::-webkit-details-marker{display:none}
 details.grp summary .gt::before{content:"";display:inline-block;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(-45deg);margin-right:12px;transition:transform .2s var(--ease)}
 details.grp[open] summary .gt::before{transform:translateY(-4px) rotate(45deg)}

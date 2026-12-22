@@ -123,7 +123,7 @@ def cert_row(c):
     course = by_slug[c["course"]]
     return (f'<li data-q="{e((c["name"] + " " + c["id"] + " " + course["name"]).lower())}">'
             f'<a href="/chung-chi/{c["slug"]}/"><span class="n">{e(c["name"])}</span>'
-            f'<span class="m">{e(course["name"])} {cohort_label(c, True)}<code>{e(c["id"])}</code></span></a></li>')
+            f'<span class="m"><code>{e(c["id"])}</code></span></a></li>')
 
 
 def paras(text):
