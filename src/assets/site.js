@@ -1,7 +1,8 @@
 /* course.ludo.school — interactions and motion.
  * Ported from ui-motion-kit (React + Motion) to plain JS, keeping its spring
  * constants and timelines: PressDown, CopyFeedback, HandDrawnTick, FilterChips,
- * SoftFocusDialog, PlaceholderRoll, ClearField, NoResults, NotFound.
+ * SoftFocusDialog, PlaceholderRoll, ClearField, NoResults, NotFound, DecodeLock, OdometerRoll,
+ * LiveSuggestions, SlidingPill, DragToClose, LoadSuccess.
  * Every effect jumps straight to its final state when the OS asks for reduced motion.
  */
 (() => {
@@ -64,9 +65,9 @@ function spring(omega, zeta, value, onUpdate) {
   };
 }
 
-/* ---------- 1. PressDown: buttons sink into their base and spring back (ω 20, ζ .42) ---------- */
+/* ---------- 1. PressDown: buttons sink into their base and settle back (ω 20, ζ .7 — firmer than the kit's .42) ---------- */
 function pressable(el) {
-  const s = spring(20, .42, 0, p => {
+  const s = spring(20, .7, 0, p => {
     el.style.setProperty('--depth', clamp(p, -.3, 1).toFixed(4));
     el.style.setProperty('--held', clamp(p).toFixed(4));
   });
@@ -274,9 +275,55 @@ if (lb && lb.showModal) {
     bd.style.opacity = dim;
     bd.style.backdropFilter = bd.style.webkitBackdropFilter = dim > .01 ? `blur(${6 * dim}px)` : 'none';
   };
+  /* DragToClose: on phones the image rides up in a sheet; pull it down and let go to close */
+  const phone = matchMedia('(max-width: 640px)');
+  const sheet = $('.sheet', lb);
+  let rise = null;
+  const sheetY = y => { sheet.style.transform = `translateY(${y.toFixed(1)}px)`; bd.style.opacity = clamp(1 - y / Math.max(1, sheet.offsetHeight)); };
+  const openSheet = (src, alt) => {
+    stop(); closing = false;
+    img.src = src; img.alt = alt || '';
+    img.style.cssText = ''; bd.style.backdropFilter = bd.style.webkitBackdropFilter = 'none';
+    lb.showModal();
+    const h = sheet.offsetHeight || innerHeight * .6;
+    rise = rise || spring(14, .7, h, sheetY);
+    rise.jump(h); rise.to(0);
+  };
+  const closeSheet = () => {
+    if (closing || !lb.open) return;
+    closing = true;
+    const from = rise ? rise.value : 0, h = sheet.offsetHeight;
+    stop = timeline(.25, t => sheetY(lerp(from, h, (seg(t, 0, .25)) ** 3)), () => { lb.close(); closing = false; sheet.style.transform = ''; });
+  };
+  let drag = null;
+  sheet.addEventListener('pointerdown', e => {
+    if (!phone.matches) return;
+    drag = { y0: e.clientY, from: rise ? rise.value : 0, t: performance.now(), y: e.clientY, v: 0 };
+    sheet.setPointerCapture(e.pointerId);
+  });
+  sheet.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const now = performance.now();
+    drag.v = (e.clientY - drag.y) / Math.max(1, now - drag.t) * 1000;
+    drag.y = e.clientY; drag.t = now;
+    let y = drag.from + e.clientY - drag.y0;
+    if (y < 0) y = -22 * (1 - Math.exp(y / 40));   // rubber band above the rest position
+    rise.jump(y);
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    const moved = rise.value, v = drag.v;
+    drag = null;
+    if (moved > sheet.offsetHeight * .34 || v > 500) closeSheet(); else rise.to(0);
+  };
+  sheet.addEventListener('pointerup', endDrag);
+  sheet.addEventListener('pointercancel', endDrag);
+
   const open = (src, alt) => {
+    if (phone.matches) return openSheet(src, alt);
     stop();
     closing = false;
+    sheet.style.transform = '';
     img.src = src;
     img.alt = alt || '';
     pose(1.14, 12, 0, 0);
@@ -287,6 +334,7 @@ if (lb && lb.showModal) {
     });
   };
   const close = () => {
+    if (phone.matches) return closeSheet();
     if (closing || !lb.open) return;
     closing = true;
     stop();
@@ -297,10 +345,44 @@ if (lb && lb.showModal) {
   };
   $$('.zoom').forEach(b => b.addEventListener('click', () => open(b.dataset.src, $('img', b)?.alt)));
   lb.addEventListener('cancel', e => { e.preventDefault(); close(); });
-  lb.addEventListener('click', e => { if (e.target === bd || e.target === img || e.target === lb) close(); });
+  lb.addEventListener('click', e => { if (e.target === bd || e.target === lb || (e.target === img && !phone.matches)) close(); });
   $('form button', lb).addEventListener('click', e => { e.preventDefault(); close(); });
 } else {
   $$('.zoom').forEach(b => b.addEventListener('click', () => window.open(b.dataset.src, '_blank')));
+}
+
+/* ---------- 11. OdometerRoll: each changed digit rolls through the numbers in between, right column first ---------- */
+function odo(el, n) {
+  const old = +el.dataset.n;
+  if (old === n) return;
+  el.dataset.n = n;
+  el.getAnimations({ subtree: true }).forEach(a => a.cancel());
+  clearTimeout(el._t);
+  const to = String(n);
+  if (reduced() || !el.offsetParent) { el.textContent = to; return; }
+  const from = String(old), w = Math.max(to.length, from.length);
+  const a = from.padStart(w, ' '), b = to.padStart(w, ' '), up = n > old;
+  el.textContent = '';
+  let end = 0;
+  for (let i = 0; i < w; i++) {
+    if (a[i] === b[i]) { el.append(a[i]); continue; }
+    const seq = [a[i]];
+    if (a[i] !== ' ' && b[i] !== ' ') {
+      for (let d = +a[i]; d !== +b[i];) { d = (d + (up ? 1 : 9)) % 10; seq.push(String(d)); }
+    } else seq.push(b[i]);
+    const col = document.createElement('span'); col.className = 'col';
+    const strip = document.createElement('span');
+    strip.style.position = 'absolute'; strip.style.left = strip.style.right = '0'; strip.style.top = '0';
+    (up ? seq : [...seq].reverse()).forEach((ch, k) => {
+      const c = document.createElement('span'); c.textContent = ch; c.style.top = `${k * 1.25}em`; strip.append(c);
+    });
+    col.append(strip); el.append(col);
+    const last = `${-(seq.length - 1) * 1.25}em`, delay = 50 * (w - 1 - i);
+    end = Math.max(end, delay + 600);
+    strip.animate(up ? [{ transform: 'none' }, { transform: `translateY(${last})` }] : [{ transform: `translateY(${last})` }, { transform: 'none' }],
+      { duration: 600, delay, easing: EASE_OUT, fill: 'both' });
+  }
+  el._t = setTimeout(() => { el.textContent = to; }, end + 30);
 }
 
 /* ---------- 6–8. Certificate search: PlaceholderRoll, ClearField, NoResults ---------- */
@@ -311,6 +393,9 @@ if (q) {
   const empty = $('#empty'), qq = $('.qq', empty), status = $('#qstatus');
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
   const items = $$('#list li').map(li => [li, norm(li.dataset.q)]);
+  const groups = $$('#list .grp').map(g => [g, $$('li', g), $('.gc .num', g)]);
+  const tally = $('.tally .num');
+  const people = items.map(([li]) => ({ name: $('.n', li).textContent, code: $('code', li)?.textContent || '', href: $('a', li).href }));
   q.placeholder = '';
 
   /* 6. PlaceholderRoll: example searches roll through the placeholder, pausing while you type */
@@ -318,7 +403,7 @@ if (q) {
   const first = $('#list li');
   if (first) {
     words.push($('.n', first).textContent.trim());
-    const id = $('.m', first).textContent.split('·').pop().trim();
+    const id = $('code', first)?.textContent.trim();
     if (id) words.push(id);
   }
   words.push('Thanh âm', 'Triết học');
@@ -397,11 +482,77 @@ if (q) {
       svg.style.rotate = `${r.toFixed(2)}deg`;
     });
   };
+  /* 12. LiveSuggestions: matching names drop in under the field, the typed part in bold; arrows + Enter open one */
+  const list = $('#sug');
+  let found = [], at = -1, shown = new Set(), closed = false;
+  if (list) {
+    q.setAttribute('role', 'combobox');
+    q.setAttribute('aria-controls', 'sug');
+    q.setAttribute('aria-autocomplete', 'list');
+    q.setAttribute('aria-expanded', 'false');
+  }
+  const mark = (text, v) => {
+    const nt = [...text].map(ch => norm(ch) || ch).join('');
+    const i = nt.indexOf(v);
+    const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    if (i < 0 || nt.length !== text.length) return esc(text);
+    return esc(text.slice(0, i)) + '<b>' + esc(text.slice(i, i + v.length)) + '</b>' + esc(text.slice(i + v.length));
+  };
+  const select = i => {
+    at = i;
+    $$('li', list).forEach((li, k) => li.setAttribute('aria-selected', k === at ? 'true' : 'false'));
+    if (at >= 0) q.setAttribute('aria-activedescendant', `sug${at}`); else q.removeAttribute('aria-activedescendant');
+  };
+  function suggest(raw) {
+    if (!list) return;
+    const v = norm(raw.trim());
+    const open = v.length >= 2 && !closed && document.activeElement === q;
+    found = open ? people.map(p => ({ p, i: norm(p.name).indexOf(v), j: norm(p.code).indexOf(v) }))
+      .filter(x => x.i >= 0 || x.j >= 0)
+      .sort((x, y) => ((x.i < 0 ? 99 : x.i) - (y.i < 0 ? 99 : y.i)) || x.p.name.localeCompare(y.p.name, 'vi'))
+      .slice(0, 5).map(x => x.p) : [];
+    q.setAttribute('aria-expanded', found.length ? 'true' : 'false');
+    if (!found.length) { list.hidden = true; shown = new Set(); select(-1); return; }
+    const before = shown;
+    shown = new Set(found.map(p => p.href));
+    list.innerHTML = found.map((p, i) => `<li role="option" id="sug${i}" data-href="${p.href}"><span>${mark(p.name, v)}</span><code>${mark(p.code, v)}</code></li>`).join('');
+    const wasHidden = list.hidden;
+    list.hidden = false;
+    select(-1);
+    if (reduced()) return;
+    if (wasHidden) list.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: EASE_OUT });
+    let k = 0;
+    $$('li', list).forEach(li => {
+      if (before.has(li.dataset.href)) return;
+      li.animate([{ opacity: 0, transform: 'translateY(-12px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 70 * k++, easing: EASE_OUT, fill: 'backwards' });
+    });
+  }
+  if (list) {
+    list.addEventListener('pointerdown', e => e.preventDefault());
+    list.addEventListener('pointermove', e => { const li = e.target.closest('li'); if (li) select($$('li', list).indexOf(li)); });
+    list.addEventListener('click', e => { const li = e.target.closest('li'); if (li) location.href = li.dataset.href; });
+    q.addEventListener('keydown', e => {
+      if (e.isComposing || list.hidden) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const n = found.length;
+        select(e.key === 'ArrowDown' ? (at + 1) % n : (at <= 0 ? n - 1 : at - 1));
+      } else if (e.key === 'Enter' && at >= 0) { e.preventDefault(); location.href = found[at].href; }
+      else if (e.key === 'Escape') { e.preventDefault(); closed = true; suggest(q.value); }
+    });
+    q.addEventListener('input', () => { closed = false; });
+    q.addEventListener('blur', () => { list.hidden = true; q.setAttribute('aria-expanded', 'false'); shown = new Set(); });
+    q.addEventListener('focus', () => suggest(q.value));
+  }
+
   const run = () => {
     const raw = q.value.trim();
     const v = norm(raw);
     let n = 0;
     items.forEach(([li, t]) => { const ok = !v || t.includes(v); li.hidden = !ok; if (ok) n++; });
+    groups.forEach(([g, lis, c]) => { const k = lis.filter(li => !li.hidden).length; g.hidden = !k; if (c && k) odo(c, k); });
+    if (tally) odo(tally, n);
+    suggest(raw);
     showClear(q.value !== '');
     sync();
     clearTimeout(debounce);
@@ -454,4 +605,103 @@ if (nf) {
   };
   timeline(SEARCH + .9, frame);
 }
+/* ---------- 10. DecodeLock: the certificate code scrambles, then locks in one character at a time ---------- */
+const cid = $('code.cid');
+if (cid && !reduced()) {
+  const text = cid.textContent, pool = 'ABCDEFGHKLMNPQRSTUVWXYZ0123456789';
+  const hash = i => { const v = Math.sin(127.1 * i + 311.7) * 43758.5453; return v - Math.floor(v); };
+  cid.textContent = '';
+  const cells = [...text].map((ch, i) => { const s = document.createElement('span'); s.textContent = ch; s.setAttribute('aria-hidden', 'true'); cid.append(s); return s; });
+  let k = 0;
+  const lockAt = cells.map((s, i) => /[A-Z0-9]/.test(text[i]) ? .12 + Math.min(1, .07 * k++) : 0);
+  timeline(1.45, t => {
+    cells.forEach((s, i) => {
+      const L = lockAt[i];
+      if (!L) return;
+      if (t < L) { s.className = 'noise'; s.textContent = pool[Math.floor(hash(Math.floor(t * 15) * 13 + i * 7) * pool.length)]; return; }
+      if (s.className !== 'lock') { s.className = 'lock'; s.textContent = text[i]; }
+      const k2 = seg(t, L, L + .22);
+      s.style.transform = k2 < 1 ? `scale(${(1 + .16 * (1 - easeOut(k2))).toFixed(3)})` : '';
+      const f = 1 - seg(t, L, L + .3);
+      s.style.color = f > 0 ? `color-mix(in srgb, var(--accent) ${Math.round(100 * f)}%, var(--ink))` : '';
+    });
+  }, () => { cid.textContent = text; });
+}
+
+/* ---------- 13. SlidingPill: section tabs follow the page; the pill's edges ride separate springs ---------- */
+const toc = $('.toc');
+if (toc) {
+  const inner = $('.in', toc), pill = $('.pill', toc), tabs = $$('a', toc);
+  const targets = tabs.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  let L = 0, R = 0;
+  const draw = () => { pill.style.transform = `translateX(${L.toFixed(1)}px)`; pill.style.width = `${Math.max(0, R - L).toFixed(1)}px`; pill.style.opacity = R - L > 2 ? 1 : 0; };
+  const lead = (v => spring(19, .75, 0, x => { v === 'l' ? L = x : R = x; draw(); }));
+  const sl = lead('l'), sr = lead('r');
+  const trail = { l: spring(11, .85, 0, x => { L = x; draw(); }), r: spring(11, .85, 0, x => { R = x; draw(); }) };
+  let cur = -1;
+  const go = i => {
+    if (i === cur) return;
+    const first = cur < 0;
+    const prev = cur; cur = i;
+    tabs.forEach((a, k) => a.classList.toggle('on', k === i));
+    const all = () => { sl.jump(L); trail.l.jump(L); sr.jump(R); trail.r.jump(R); };
+    if (i < 0) { all(); sr.to(L); return; }
+    const a = tabs[i], l = a.offsetLeft, r = l + a.offsetWidth;
+    if (first || reduced()) { [sl, sr, trail.l, trail.r].forEach(s => s.jump(0)); L = l; R = r; draw(); }
+    else if (i > prev) { all(); trail.l.to(l); sr.to(r); }
+    else { all(); sl.to(l); trail.r.to(r); }
+    const m = a.offsetLeft - (inner.clientWidth - a.offsetWidth) / 2;
+    inner.scrollTo({ left: m, behavior: reduced() ? 'auto' : 'smooth' });
+  };
+  const spy = () => {
+    const y = toc.offsetHeight + 24;
+    let i = -1;
+    const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    targets.forEach((t, k) => { if (t && t.getBoundingClientRect().top <= (bottom ? innerHeight - 40 : y)) i = k; });
+    go(i);
+    toc.classList.toggle('stuck', toc.getBoundingClientRect().top <= 0.5);
+  };
+  addEventListener('scroll', spy, { passive: true });
+  addEventListener('resize', () => { const i = cur; cur = -2; go(i); });
+  tabs.forEach((a, k) => a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = targets[k]; if (!t) return;
+    scrollTo({ top: t.getBoundingClientRect().top + scrollY - toc.offsetHeight - 8, behavior: reduced() ? 'auto' : 'smooth' });
+    history.replaceState(null, '', a.hash);
+  }));
+  spy();
+}
+
+/* ---------- 14. LoadSuccess: "Tải PDF" turns into a spinner while the file downloads, then a drawn tick ---------- */
+$$('.btn.dl').forEach(btn => {
+  const lbl = $('.lbl', btn), sp = $('.sp', btn), ck = $('.ck', btn), sr = $('.sr', btn), text = lbl.textContent;
+  let busy = false, spin;
+  btn.addEventListener('click', async e => {
+    if (!window.fetch || !URL.createObjectURL) return;
+    e.preventDefault();
+    if (busy) return;
+    busy = true;
+    btn.classList.remove('done'); btn.classList.add('busy');
+    lbl.textContent = 'Đang tải';
+    if (!reduced()) spin = sp.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 750, iterations: Infinity });
+    const t0 = performance.now();
+    try {
+      const blob = await (await fetch(btn.href)).blob();
+      await new Promise(r => setTimeout(r, Math.max(0, 450 - (performance.now() - t0))));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = btn.getAttribute('download') || '';
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      spin?.cancel();
+      btn.classList.replace('busy', 'done');
+      lbl.textContent = 'Đã tải'; sr.textContent = 'Đã tải xong PDF';
+      ck.style.strokeDashoffset = '0';
+      if (!reduced()) ck.animate([{ strokeDashoffset: 20 }, { strokeDashoffset: 0 }], { duration: 300, easing: EASE_OUT });
+      setTimeout(() => { btn.classList.remove('done'); lbl.textContent = text; ck.style.strokeDashoffset = ''; sr.textContent = ''; busy = false; }, 2200);
+    } catch {
+      spin?.cancel(); btn.classList.remove('busy'); lbl.textContent = text; busy = false;
+      location.href = btn.href;
+    }
+  });
+});
 })();

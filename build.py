@@ -5,7 +5,7 @@ Usage: python3 build.py
 Data lives in data/*.json, course bodies in content/<slug>.html,
 static files in src/ (copied as-is).
 """
-import json, os, shutil, html
+import json, os, re, shutil, html, unicodedata
 from datetime import date
 from urllib.parse import quote
 
@@ -84,7 +84,7 @@ def page(title, body, *, desc="", path="/", image="/img/og-default.jpg", robots=
 <footer class="foot"><div class="wrap">
 <p>© Ludo School · <a href="https://www.ludo.school">ludo.school</a> · <a href="https://lab.ludo.school">Ludo Lab, thư viện mở</a> · <a href="mailto:contact@ludo.school">contact@ludo.school</a></p>
 </div></footer>
-<dialog id="lb" aria-label="Xem ảnh"><div class="bd"></div><img alt=""><form method="dialog"><button aria-label="Đóng">×</button></form></dialog>
+<dialog id="lb" aria-label="Xem ảnh"><div class="bd"></div><div class="sheet"><img alt=""></div><form method="dialog"><button aria-label="Đóng">×</button></form></dialog>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
@@ -96,11 +96,34 @@ def write(rel, content):
     with open(p, "w", encoding="utf-8") as f:
         f.write(content)
 
+def slugify(t):
+    t = t.replace("đ", "d").replace("Đ", "D")
+    t = unicodedata.normalize("NFD", t).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+
+def group_certs(cs):
+    """Certificates grouped by course + class, newest class first."""
+    groups = {}
+    for c in cs:
+        key = c.get("program") or f"{c['course']}-k{c['cohort']}"
+        groups.setdefault(key, []).append(c)
+    out = []
+    for key, items in groups.items():
+        items.sort(key=lambda x: x["id"])
+        c0 = items[0]
+        out.append({"key": key, "course": by_slug[c0["course"]]["name"], "cohort": cohort_label(c0),
+                    "date": max(x["completed"] for x in items), "items": items})
+    out.sort(key=lambda g: (g["date"], g["key"]), reverse=True)
+    return out
+
+def num(n):
+    return f'<span class="num" data-n="{n}">{n}</span>'
+
 def cert_row(c):
     course = by_slug[c["course"]]
     return (f'<li data-q="{e((c["name"] + " " + c["id"] + " " + course["name"]).lower())}">'
             f'<a href="/chung-chi/{c["slug"]}/"><span class="n">{e(c["name"])}</span>'
-            f'<span class="m">{e(course["name"])} {cohort_label(c, True)} · {e(c["id"])}</span></a></li>')
+            f'<span class="m">{e(course["name"])} {cohort_label(c, True)}<code>{e(c["id"])}</code></span></a></li>')
 
 
 def paras(text):
@@ -192,13 +215,28 @@ for c in courses:
     cs = [x for x in certs if x["course"] == c["slug"]]
     cert_html = ""
     if cs:
-        cert_html = f'<section id="chung-chi"><h2 class="sec">Chứng chỉ học viên</h2><ul class="certs">{"".join(cert_row(x) for x in cs)}</ul></section>'
+        det = "".join(
+            f'<details class="grp"><summary><span class="gt">{e(g["cohort"])}</span><span class="gc">{len(g["items"])} chứng chỉ</span></summary>'
+            f'<ul class="certs">{"".join(cert_row(x) for x in g["items"])}</ul></details>'
+            for g in group_certs(cs))
+        cert_html = f'<section id="chung-chi"><h2 class="sec">Chứng chỉ học viên</h2>{det}</section>'
+    tabs = []
+    def _id(m):
+        t = re.sub(r"<[^>]+>", "", m.group(1))
+        tabs.append((slugify(t), t))
+        return f'<h2 id="{slugify(t)}">{m.group(1)}</h2>'
+    content = re.sub(r"<h2>(.*?)</h2>", _id, content)
+    if fbs: tabs.append(("feedback", "Cảm nhận học viên"))
+    if cs: tabs.append(("chung-chi", "Chứng chỉ"))
+    toc = ('<nav class="toc" aria-label="Mục trong trang"><div class="in"><span class="pill" aria-hidden="true"></span>'
+           + "".join(f'<a href="#{i}">{e(t)}</a>' for i, t in tabs) + "</div></nav>") if len(tabs) > 2 else ""
     body = f"""<nav class="crumb"><a href="/">Khoá học</a> / {e(c['name'])}</nav>
 <article class="course">
 <img class="cover" src="/{c['cover']}" alt="{e(c['name'])}">
 <h1>{e(c['name'])}</h1>
 <p class="sub">{e(c['name_en'])} · Giảng viên: {e(c['instructor'])}</p>
 {f'<div class="actions">{links}</div>' if links else ''}
+{toc}
 <div class="prose">{content}</div>
 </article>
 {fb_html}
@@ -216,9 +254,15 @@ idx = f"""<section class="hero">
 <span class="roll" aria-hidden="true"><span class="pre">Thử tìm</span><span class="w"></span></span>
 <span class="fall" aria-hidden="true"></span>
 <button type="button" class="clr" aria-label="Xoá nội dung tìm kiếm" tabindex="-1">×</button>
+
+<ul id="sug" role="listbox" aria-label="Gợi ý" hidden></ul>
 </div>
 </section>
-<ul class="certs" id="list">{''.join(cert_row(x) for x in ordered)}</ul>
+<p class="tally" aria-hidden="true">{num(len(certs))} chứng chỉ</p>
+<div id="list">{''.join(
+    f'<section class="grp"><h2 class="gh"><span class="gt">{e(g["course"])} · {e(g["cohort"])}</span><span class="gc">{num(len(g["items"]))}</span></h2>'
+    f'<ul class="certs">{"".join(cert_row(x) for x in g["items"])}</ul></section>'
+    for g in group_certs(certs))}</div>
 <div id="empty" hidden><svg class="nomag" viewBox="-36 -36 72 72" aria-hidden="true"><circle cx="-5.7" cy="-5.7" r="21.3"/><path d="M9.9 9.9 28.4 28.4"/><text x="-5.7" y="3.3" text-anchor="middle">?</text></svg>
 <div class="txt"><strong>Không tìm thấy “<span class="qq"></span>”</strong><span>Thử viết không dấu, chỉ gõ tên, hoặc kiểm tra lại mã. Nếu vẫn không thấy, hãy liên hệ <a href="mailto:contact@ludo.school">contact@ludo.school</a>.</span></div></div>
 <p class="sr" role="status" id="qstatus"></p>"""
@@ -231,7 +275,7 @@ for c in certs:
     url = f"{SITE}/chung-chi/{c['slug']}/"
     ws = is_ws(c)
     cert_name = f"{course['name']} ({cohort_label(c)})"
-    pdf = (f'<a class="btn" href="/{c["pdf"]}" download="Ludo-School-{c["id"]}.pdf">Tải PDF</a>'
+    pdf = (f'<a class="btn dl" href="/{c["pdf"]}" download="Ludo-School-{c["id"]}.pdf"><span class="lbl">Tải PDF</span><svg class="st" viewBox="-12 -12 24 24" aria-hidden="true"><circle class="sp" r="8"/><path class="ck" d="M-6 0.5-1.8 4.6 6.4-4.4"/></svg><span class="sr" role="status"></span></a>'
            if c.get("pdf") else "")
     date_dt = "Ngày tham dự" if ws else "Ngày hoàn thành"
     li = ("https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME"
@@ -246,7 +290,7 @@ for c in certs:
 <dt>{'Chương trình' if ws else 'Khoá học'}</dt><dd><a href="/{course['slug']}/">{e(course['name'])}</a> · {e(programs[c['program']].get('label', cohort_label(c)) if ws else cohort_label(c))}</dd>
 <dt>{'Diễn giả' if ws else 'Giảng viên'}</dt><dd>{e(programs[c['program']]['signers'][0]['name'] if ws else course['instructor'])}</dd>
 <dt>{date_dt}</dt><dd>{vn_date(c['completed'])}</dd>
-<dt>Mã chứng chỉ</dt><dd><code>{e(c['id'])}</code></dd>
+<dt>Mã chứng chỉ</dt><dd><code class="cid" aria-label="{e(c['id'])}">{e(c['id'])}</code></dd>
 <dt>Đường dẫn</dt><dd><code class="url">{e(url)}</code></dd>
 </dl>
 <div class="actions">

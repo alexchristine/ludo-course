@@ -61,4 +61,10 @@ khai báo ở `signers[].signature`. Vẽ lại toàn bộ sau khi đổi mẫu:
 
 ## Chuyển động
 
-`src/assets/site.js` chuyển 9 component từ repo riêng `ui-motion-kit` (React + Motion) sang JS thuần, giữ nguyên thông số lò xo và thời lượng: PressDown (nút), CopyFeedback (sao chép link chứng chỉ), HandDrawnTick (nhãn "Chứng chỉ hợp lệ"), FilterChips (lọc feedback theo khoá), SoftFocusDialog (phóng to ảnh), PlaceholderRoll, ClearField, NoResults (tra cứu chứng chỉ), NotFound (trang 404). Mọi hiệu ứng nhảy thẳng tới trạng thái cuối khi máy bật giảm chuyển động.
+`src/assets/site.js` chuyển 9 component từ repo riêng `ui-motion-kit` (React + Motion) sang JS thuần, giữ nguyên thông số lò xo và thời lượng: PressDown (nút), CopyFeedback (sao chép link chứng chỉ), HandDrawnTick (nhãn "Chứng chỉ hợp lệ"), FilterChips (lọc feedback theo khoá), SoftFocusDialog (phóng to ảnh), PlaceholderRoll, ClearField, NoResults (tra cứu chứng chỉ), NotFound (trang 404).
+Thêm 22/12/2026: DecodeLock (mã trên trang chứng chỉ), OdometerRoll (số đếm khi tra cứu), LiveSuggestions (gợi ý tên khi gõ), SlidingPill (thanh mục dính trên trang khoá học), DragToClose (ảnh chứng chỉ dạng sheet trên điện thoại), LoadSuccess (nút Tải PDF). PressDown dùng ζ 0.7 thay vì 0.42 cho bớt nảy.
+Mọi hiệu ứng nhảy thẳng tới trạng thái cuối khi máy bật giảm chuyển động.
+
+## Quy ước giao diện
+
+Chữ thường có hoa đầu câu (không in hoa giãn chữ), tiêu đề Montserrat 600, màu cam chỉ dùng cho link, nút chính và điểm nhấn; mã và số dùng chữ mono, đều cột. Không dùng vân giấy, viền trang trí hay bóng màu.
