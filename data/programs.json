@@ -169,5 +169,26 @@
     "signature": "cert/signatures/vu-tri-hung.png"
    }
   ]
+ },
+ "triet-hoc-k1": {
+  "course": "triet-hoc-nghe-thuat",
+  "cohort": 1,
+  "kind": "course",
+  "code": "TH1",
+  "date": "2026-07-26",
+  "date_note": "Khai giảng 31/05/2026; ngày theo chứng chỉ Hùng làm tay trước đó",
+  "blurb": "Khoá học nâng cấp nhãn quan thẩm mỹ và lý luận liên ngành, giúp người yêu nghệ thuật giải mã những tầng sâu tư tưởng ẩn sau cái đẹp.",
+  "signers": [
+   {
+    "name": "Nguyễn Quỳnh Mây",
+    "role": "Giảng viên",
+    "signature": "cert/signatures/nguyen-quynh-may.png"
+   },
+   {
+    "name": "Vũ Trí Hùng",
+    "role": "Sáng lập Ludo School",
+    "signature": "cert/signatures/vu-tri-hung.png"
+   }
+  ]
  }
 }

@@ -81,7 +81,7 @@ def page_html(cert, program, course, template):
         "YEAR": str(d.year),
         "DATELABEL": "Ngày tham dự" if workshop else "Ngày hoàn thành",
         "DATE": f"{d.day:02d}/{d.month:02d}/{d.year}",
-        "URL": e(url.replace("https://", "")),
+        "URL": e(url.replace("https://", "")).replace("/", "/<wbr>"),
         "QR": qr_svg(url),
         "GUIL": GUIL,
     }
