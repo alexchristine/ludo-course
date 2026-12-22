@@ -56,11 +56,33 @@ body{font-variant-numeric:lining-nums;background:var(--paper);color:var(--ink);f
 .verify .meta .u{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;color:var(--ink);max-width:230px;word-break:break-all}
 .qr{width:92px;height:92px;flex:none;background:#fff;padding:4px;border:1px solid var(--line)}
 .qr svg{width:100%;height:100%;display:block}
+
+/* --- v2 feel --- */
+.sheet{background:
+  radial-gradient(ellipse 75% 70% at 50% 45%,rgba(255,252,245,.9),rgba(255,252,245,0) 70%),
+  radial-gradient(ellipse 120% 110% at 50% 50%,rgba(0,0,0,0) 60%,rgba(120,90,50,.10) 100%),
+  url(paper-grain.png) 0 0/256px,var(--paper)}
+.guil{position:absolute;inset:40px;pointer-events:none}
+.guil svg{width:100%;height:100%;display:block}
+.wm{position:absolute;left:50%;top:47%;width:560px;transform:translate(-50%,-50%);opacity:.045;filter:grayscale(1)}
+.name{border-bottom:0;padding-bottom:0}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px auto 0;width:560px}
+.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line) 30%,var(--line) 70%,transparent)}
+.orn b{width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--accent);background:var(--paper)}
+.orn b.s{width:4px;height:4px;background:var(--accent);border:0}
+.signer.nosig .nm{border-top:1px solid var(--ink);padding-top:6px}
+.signer.nosig .sig{height:62px}
+.seal{filter:drop-shadow(0 1.5px 1px rgba(90,40,0,.35)) drop-shadow(0 -0.5px 0 rgba(255,255,255,.6))}
+.seal .yr{color:var(--accent-d);top:76px}
+.band{height:6px;background:linear-gradient(90deg,var(--accent-d),var(--accent) 50%,var(--accent-d))}
+.band::before{content:"";position:absolute;left:0;right:0;top:-5px;height:1px;background:var(--accent);opacity:.6}
 </style>
 </head>
 <body>
 <div class="sheet">
   <div class="frame"></div>
+  <div class="guil"><svg viewBox="0 0 1043 714" preserveAspectRatio="none" aria-hidden="true">{{GUIL}}</svg></div>
+  <img class="wm" src="emblem.png" alt="">
   <div class="band"></div>
   <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
   <div class="inner">
@@ -72,6 +94,7 @@ body{font-variant-numeric:lining-nums;background:var(--paper);color:var(--ink);f
       <div class="eyebrow">{{EYEBROW}}</div>
       <div class="lead">Trân trọng chứng nhận</div>
       <div class="name" id="name">{{NAME}}</div>
+      <div class="orn"><i></i><b class="s"></b><b></b><b class="s"></b><i></i></div>
       <div class="did">{{DID}}</div>
       <div class="course">{{COURSE}}</div>
       <div class="cohort">{{COHORT}}</div>
@@ -81,10 +104,14 @@ body{font-variant-numeric:lining-nums;background:var(--paper);color:var(--ink);f
       <div class="signers">{{SIGNERS}}</div>
       <div class="seal">
         <svg viewBox="-64 -64 128 128" aria-hidden="true">
-          <defs><path id="ring" d="M0,-49 a49,49 0 1,1 -0.01,0"/></defs>
-          <circle r="62" fill="none" stroke="#c84e00" stroke-width="1.4"/>
-          <circle r="38" fill="none" stroke="#c84e00" stroke-width=".8"/>
-          <text font-family="Display" font-weight="700" font-size="9" fill="#a64200"><textPath href="#ring" textLength="300" lengthAdjust="spacing">LUDO SCHOOL · COURSE.LUDO.SCHOOL ·</textPath></text>
+          <defs><path id="ring" d="M0,-47 a47,47 0 1,1 -0.01,0"/>
+          <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef8a3a"/><stop offset=".45" stop-color="#c84e00"/><stop offset=".55" stop-color="#d9651a"/><stop offset="1" stop-color="#9a3c00"/></linearGradient>
+          <radialGradient id="shine" cx=".32" cy=".25" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+          <path d="M0.00,-63.00 L5.10,-58.28 L10.94,-62.04 L15.14,-56.51 L21.55,-59.20 L24.72,-53.02 L31.50,-54.56 L33.55,-47.92 L40.50,-48.26 L41.37,-41.37 L48.26,-40.50 L47.92,-33.55 L54.56,-31.50 L53.02,-24.72 L59.20,-21.55 L56.51,-15.14 L62.04,-10.94 L58.28,-5.10 L63.00,-0.00 L58.28,5.10 L62.04,10.94 L56.51,15.14 L59.20,21.55 L53.02,24.72 L54.56,31.50 L47.92,33.55 L48.26,40.50 L41.37,41.37 L40.50,48.26 L33.55,47.92 L31.50,54.56 L24.72,53.02 L21.55,59.20 L15.14,56.51 L10.94,62.04 L5.10,58.28 L0.00,63.00 L-5.10,58.28 L-10.94,62.04 L-15.14,56.51 L-21.55,59.20 L-24.72,53.02 L-31.50,54.56 L-33.55,47.92 L-40.50,48.26 L-41.37,41.37 L-48.26,40.50 L-47.92,33.55 L-54.56,31.50 L-53.02,24.72 L-59.20,21.55 L-56.51,15.14 L-62.04,10.94 L-58.28,5.10 L-63.00,0.00 L-58.28,-5.10 L-62.04,-10.94 L-56.51,-15.14 L-59.20,-21.55 L-53.02,-24.72 L-54.56,-31.50 L-47.92,-33.55 L-48.26,-40.50 L-41.37,-41.37 L-40.50,-48.26 L-33.55,-47.92 L-31.50,-54.56 L-24.72,-53.02 L-21.55,-59.20 L-15.14,-56.51 L-10.94,-62.04 L-5.10,-58.28Z" fill="url(#foil)"/>
+          <circle r="56" fill="none" stroke="#ffd9b0" stroke-width=".7" opacity=".8"/>
+          <circle r="37" fill="#f6f1e7" stroke="#ffd9b0" stroke-width=".8"/>
+          <text font-family="Display" font-weight="700" font-size="8.6" fill="#fff4e6"><textPath href="#ring" textLength="292" lengthAdjust="spacing">LUDO SCHOOL · COURSE.LUDO.SCHOOL ·</textPath></text>
+          <path d="M0.00,-63.00 L5.10,-58.28 L10.94,-62.04 L15.14,-56.51 L21.55,-59.20 L24.72,-53.02 L31.50,-54.56 L33.55,-47.92 L40.50,-48.26 L41.37,-41.37 L48.26,-40.50 L47.92,-33.55 L54.56,-31.50 L53.02,-24.72 L59.20,-21.55 L56.51,-15.14 L62.04,-10.94 L58.28,-5.10 L63.00,-0.00 L58.28,5.10 L62.04,10.94 L56.51,15.14 L59.20,21.55 L53.02,24.72 L54.56,31.50 L47.92,33.55 L48.26,40.50 L41.37,41.37 L40.50,48.26 L33.55,47.92 L31.50,54.56 L24.72,53.02 L21.55,59.20 L15.14,56.51 L10.94,62.04 L5.10,58.28 L0.00,63.00 L-5.10,58.28 L-10.94,62.04 L-15.14,56.51 L-21.55,59.20 L-24.72,53.02 L-31.50,54.56 L-33.55,47.92 L-40.50,48.26 L-41.37,41.37 L-48.26,40.50 L-47.92,33.55 L-54.56,31.50 L-53.02,24.72 L-59.20,21.55 L-56.51,15.14 L-62.04,10.94 L-58.28,5.10 L-63.00,0.00 L-58.28,-5.10 L-62.04,-10.94 L-56.51,-15.14 L-59.20,-21.55 L-53.02,-24.72 L-54.56,-31.50 L-47.92,-33.55 L-48.26,-40.50 L-41.37,-41.37 L-40.50,-48.26 L-33.55,-47.92 L-31.50,-54.56 L-24.72,-53.02 L-21.55,-59.20 L-15.14,-56.51 L-10.94,-62.04 L-5.10,-58.28Z" fill="url(#shine)"/>
         </svg>
         <img src="emblem.png" alt="">
         <div class="yr">{{YEAR}}</div>

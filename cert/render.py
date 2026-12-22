@@ -44,6 +44,27 @@ def signer_html(s):
     return f'<div class="signer nosig"><div class="nm">{e(s["name"])}</div><div class="rl">{e(s["role"])}</div></div>'
 
 
+
+def guilloche(w=1043, h=714, amp=3.2, band=8, step=9.0):
+    """Two interleaved sine waves running round the frame, like security print."""
+    import math
+    out = []
+    for phase in (0, math.pi):
+        for edge in ("t", "b", "l", "r"):
+            n = w if edge in "tb" else h
+            pts = []
+            x = 0.0
+            while x <= n:
+                o = band / 2 + amp * math.sin(2 * math.pi * x / step + phase)
+                if edge == "t": pts.append((x, o))
+                elif edge == "b": pts.append((x, h - o))
+                elif edge == "l": pts.append((o, x))
+                else: pts.append((w - o, x))
+                x += 1.5
+            out.append("M" + " L".join(f"{a:.1f},{b:.1f}" for a, b in pts))
+    return (f'<path d="{" ".join(out)}" fill="none" stroke="#c84e00" stroke-width=".45" opacity=".55"/>')
+
+
 def page_html(cert, program, course, template):
     d = date.fromisoformat(cert["completed"])
     url = f"{SITE}/chung-chi/{cert['slug']}/"
@@ -62,11 +83,15 @@ def page_html(cert, program, course, template):
         "DATE": f"{d.day:02d}/{d.month:02d}/{d.year}",
         "URL": e(url.replace("https://", "")),
         "QR": qr_svg(url),
+        "GUIL": GUIL,
     }
     out = template
     for k, v in values.items():
         out = out.replace("{{" + k + "}}", v)
     return out
+
+
+GUIL = guilloche()
 
 
 def main(ids=None):
