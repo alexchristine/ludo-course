@@ -75,7 +75,7 @@ def page(title, body, *, desc="", path="/", image="/img/og-default.jpg", robots=
 <footer class="foot"><div class="wrap">
 <p>© Ludo School · <a href="https://www.ludo.school">ludo.school</a> · <a href="https://lab.ludo.school">Ludo Lab, thư viện mở</a> · <a href="mailto:contact@ludo.school">contact@ludo.school</a></p>
 </div></footer>
-<dialog id="lb"><form method="dialog"><button aria-label="Đóng">×</button></form><img alt=""></dialog>
+<dialog id="lb" aria-label="Xem ảnh"><div class="bd"></div><img alt=""><form method="dialog"><button aria-label="Đóng">×</button></form></dialog>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
@@ -134,7 +134,7 @@ def render_feedback(fbs):
 <h2 class="sec">Học viên nói gì</h2>
 <p class="fbintro">{len(fbs)} cảm nhận học viên tự đăng sau {len(cohorts)} khoá học.</p>
 {feat_html}
-<div class="chips" role="group" aria-label="Lọc theo khoá">{chips}</div>
+<div class="chips" role="group" aria-label="Lọc theo khoá"><span class="pill" aria-hidden="true"></span>{chips}</div>
 <div class="qs">{''.join(cards)}</div>
 </section>"""
 
@@ -201,10 +201,18 @@ ordered = sorted(certs, key=lambda x: (x["completed"], x["id"]), reverse=True)
 idx = f"""<section class="hero">
 <h1>Chứng chỉ học viên</h1>
 <p>Nhập tên học viên hoặc mã chứng chỉ (ví dụ <code>LS-TA1-01</code>) để kiểm tra.</p>
-<input id="q" type="search" placeholder="Tên hoặc mã chứng chỉ" autocomplete="off" aria-label="Tìm chứng chỉ">
+<div class="sbar">
+<svg class="mag" viewBox="-12 -12 24 24" aria-hidden="true"><circle cx="-2" cy="-2" r="7"/><path d="M3.2 3.2 9 9"/></svg>
+<input id="q" type="search" placeholder="Tên hoặc mã chứng chỉ" autocomplete="off" aria-label="Tìm chứng chỉ theo tên hoặc mã">
+<span class="roll" aria-hidden="true"><span class="pre">Thử tìm</span><span class="w"></span></span>
+<span class="fall" aria-hidden="true"></span>
+<button type="button" class="clr" aria-label="Xoá nội dung tìm kiếm" tabindex="-1">×</button>
+</div>
 </section>
 <ul class="certs" id="list">{''.join(cert_row(x) for x in ordered)}</ul>
-<p id="empty" hidden>Không tìm thấy chứng chỉ phù hợp. Nếu bạn cho rằng đây là nhầm lẫn, hãy liên hệ <a href="mailto:contact@ludo.school">contact@ludo.school</a>.</p>"""
+<div id="empty" hidden><svg class="nomag" viewBox="-36 -36 72 72" aria-hidden="true"><circle cx="-5.7" cy="-5.7" r="21.3"/><path d="M9.9 9.9 28.4 28.4"/><text x="-5.7" y="3.3" text-anchor="middle">?</text></svg>
+<div class="txt"><strong>Không tìm thấy “<span class="qq"></span>”</strong><span>Thử viết không dấu, chỉ gõ tên, hoặc kiểm tra lại mã. Nếu vẫn không thấy, hãy liên hệ <a href="mailto:contact@ludo.school">contact@ludo.school</a>.</span></div></div>
+<p class="sr" role="status" id="qstatus"></p>"""
 write("chung-chi/index.html", page("Chứng chỉ học viên", idx, desc="Tra cứu và xác thực chứng chỉ hoàn thành khoá học của Ludo School.", path="/chung-chi/"))
 
 # ---- certificate pages ---------------------------------------------------
@@ -219,7 +227,7 @@ for c in certs:
     body = f"""<nav class="crumb"><a href="/chung-chi/">Chứng chỉ</a> / {e(c['name'])}</nav>
 <article class="cert">
 <button class="zoom certimg" data-src="/{c['image']}" aria-label="Phóng to chứng chỉ"><img src="/{c['image']}" alt="Chứng chỉ của {e(c['name'])}"></button>
-<div class="verified">✓ Chứng chỉ hợp lệ, do Ludo School cấp</div>
+<div class="verified"><svg class="tick" viewBox="-60 -60 120 120" aria-hidden="true"></svg><span>Chứng chỉ hợp lệ, do Ludo School cấp</span></div>
 <h1>{e(c['name'])}</h1>
 <dl>
 <dt>Khoá học</dt><dd><a href="/{course['slug']}/">{e(course['name'])}</a> · Khoá {c['cohort']}</dd>
@@ -231,7 +239,7 @@ for c in certs:
 <div class="actions">
 <a class="btn primary" href="{e(li)}" target="_blank" rel="noopener">Thêm vào LinkedIn</a>
 <a class="btn" href="/{c['image']}" download="Ludo-School-{c['id']}.jpg">Tải ảnh chứng chỉ</a>
-<button class="btn" data-copy="{e(url)}">Sao chép đường dẫn</button>
+<button class="btn copy" data-copy="{e(url)}"><span class="ic" aria-hidden="true"><svg class="cp" viewBox="-20 -20 40 40"><rect x="-13" y="-15" width="18" height="20" rx="3"/><rect x="-5" y="-6" width="18" height="20" rx="3"/></svg><svg class="ok" viewBox="-20 -20 40 40"><path d="M-12 0.5-3.6 8.9 12.8-8.7"/></svg></span><span class="lbl">Sao chép đường dẫn</span><span class="tip" aria-hidden="true">Đã sao chép</span><span class="sr" role="status"></span></button>
 </div>
 </article>"""
     write(f"chung-chi/{c['slug']}/index.html",
@@ -240,7 +248,12 @@ for c in certs:
                path=f"/chung-chi/{c['slug']}/", image="/" + c["image"], robots="noindex"))
 
 # ---- 404 -----------------------------------------------------------------
-write("404.html", page("Không tìm thấy trang", """<section class="hero"><h1>Không tìm thấy trang</h1>
+write("404.html", page("Không tìm thấy trang", """<div class="nf" aria-hidden="true">
+<span class="bar" style="top:20px;width:194px"></span><span class="bar" style="top:50px;width:301px"></span><span class="bar" style="top:80px;width:258px"></span><span class="bar" style="top:110px;width:322px"></span><span class="bar" style="top:141px;width:172px"></span>
+<span class="four l">4</span><span class="four r">4</span>
+<svg class="lens" viewBox="-40 -40 80 80"><path class="h" d="M17 17 33.7 33.7"/><circle class="g" r="23.6"/><circle class="o" r="23.6"/></svg>
+</div>
+<section class="hero"><h1>Không tìm thấy trang</h1>
 <p>Đường dẫn này không tồn tại. Bạn có thể quay về <a href="/">danh sách khoá học</a> hoặc <a href="/chung-chi/">tra cứu chứng chỉ</a>.</p></section>""", robots="noindex"))
 
 # ---- sitemap (courses only; certificate pages are noindex) ---------------

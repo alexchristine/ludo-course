@@ -41,3 +41,7 @@ Sau đó commit và push lên `main`; GitHub Pages cập nhật sau khoảng 1 p
 Thêm khoá mới: thêm một mục vào `data/courses.json` (có `code` 2 chữ cái), tạo `content/<slug>.html`, đặt ảnh bìa vào `src/img/courses/`.
 
 Cần: Python 3 + Pillow (`pip install pillow`) — chỉ dùng cho `add_cert.py`.
+
+## Chuyển động
+
+`src/assets/site.js` chuyển 9 component từ repo riêng `ui-motion-kit` (React + Motion) sang JS thuần, giữ nguyên thông số lò xo và thời lượng: PressDown (nút), CopyFeedback (sao chép link chứng chỉ), HandDrawnTick (nhãn "Chứng chỉ hợp lệ"), FilterChips (lọc feedback theo khoá), SoftFocusDialog (phóng to ảnh), PlaceholderRoll, ClearField, NoResults (tra cứu chứng chỉ), NotFound (trang 404). Mọi hiệu ứng nhảy thẳng tới trạng thái cuối khi máy bật giảm chuyển động.

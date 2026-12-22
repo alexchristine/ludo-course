@@ -28,15 +28,23 @@
 <section class="hero">
 <h1>Chứng chỉ học viên</h1>
 <p>Nhập tên học viên hoặc mã chứng chỉ (ví dụ <code>LS-TA1-01</code>) để kiểm tra.</p>
-<input id="q" type="search" placeholder="Tên hoặc mã chứng chỉ" autocomplete="off" aria-label="Tìm chứng chỉ">
+<div class="sbar">
+<svg class="mag" viewBox="-12 -12 24 24" aria-hidden="true"><circle cx="-2" cy="-2" r="7"/><path d="M3.2 3.2 9 9"/></svg>
+<input id="q" type="search" placeholder="Tên hoặc mã chứng chỉ" autocomplete="off" aria-label="Tìm chứng chỉ theo tên hoặc mã">
+<span class="roll" aria-hidden="true"><span class="pre">Thử tìm</span><span class="w"></span></span>
+<span class="fall" aria-hidden="true"></span>
+<button type="button" class="clr" aria-label="Xoá nội dung tìm kiếm" tabindex="-1">×</button>
+</div>
 </section>
 <ul class="certs" id="list"><li data-q="lê thị thuý nhi ls-th1-01 triết học nghệ thuật"><a href="/chung-chi/triet-hoc-k1-le-thi-thuy-nhi/"><span class="n">Lê Thị Thuý Nhi</span><span class="m">Triết học Nghệ thuật K1 · LS-TH1-01</span></a></li><li data-q="vũ thị thu phương ls-ta1-06 cảm tình thanh âm"><a href="/chung-chi/thanh-am-k1-vu-thi-thu-phuong/"><span class="n">Vũ Thị Thu Phương</span><span class="m">Cảm tình Thanh âm K1 · LS-TA1-06</span></a></li><li data-q="nguyễn hải anh ls-ta1-05 cảm tình thanh âm"><a href="/chung-chi/thanh-am-k1-nguyen-hai-anh/"><span class="n">Nguyễn Hải Anh</span><span class="m">Cảm tình Thanh âm K1 · LS-TA1-05</span></a></li><li data-q="nông ngọc minh ls-ta1-04 cảm tình thanh âm"><a href="/chung-chi/thanh-am-k1-nong-ngoc-minh/"><span class="n">Nông Ngọc Minh</span><span class="m">Cảm tình Thanh âm K1 · LS-TA1-04</span></a></li><li data-q="chu anh tài ls-ta1-03 cảm tình thanh âm"><a href="/chung-chi/thanh-am-k1-chu-anh-tai/"><span class="n">Chu Anh Tài</span><span class="m">Cảm tình Thanh âm K1 · LS-TA1-03</span></a></li><li data-q="anh nguyen ls-ta1-02 cảm tình thanh âm"><a href="/chung-chi/thanh-am-k1-anh-nguyen/"><span class="n">Anh Nguyen</span><span class="m">Cảm tình Thanh âm K1 · LS-TA1-02</span></a></li><li data-q="nguyễn trung kiên ls-ta1-01 cảm tình thanh âm"><a href="/chung-chi/thanh-am-k1-nguyen-trung-kien/"><span class="n">Nguyễn Trung Kiên</span><span class="m">Cảm tình Thanh âm K1 · LS-TA1-01</span></a></li></ul>
-<p id="empty" hidden>Không tìm thấy chứng chỉ phù hợp. Nếu bạn cho rằng đây là nhầm lẫn, hãy liên hệ <a href="mailto:contact@ludo.school">contact@ludo.school</a>.</p>
+<div id="empty" hidden><svg class="nomag" viewBox="-36 -36 72 72" aria-hidden="true"><circle cx="-5.7" cy="-5.7" r="21.3"/><path d="M9.9 9.9 28.4 28.4"/><text x="-5.7" y="3.3" text-anchor="middle">?</text></svg>
+<div class="txt"><strong>Không tìm thấy “<span class="qq"></span>”</strong><span>Thử viết không dấu, chỉ gõ tên, hoặc kiểm tra lại mã. Nếu vẫn không thấy, hãy liên hệ <a href="mailto:contact@ludo.school">contact@ludo.school</a>.</span></div></div>
+<p class="sr" role="status" id="qstatus"></p>
 </main>
 <footer class="foot"><div class="wrap">
 <p>© Ludo School · <a href="https://www.ludo.school">ludo.school</a> · <a href="https://lab.ludo.school">Ludo Lab, thư viện mở</a> · <a href="mailto:contact@ludo.school">contact@ludo.school</a></p>
 </div></footer>
-<dialog id="lb"><form method="dialog"><button aria-label="Đóng">×</button></form><img alt=""></dialog>
+<dialog id="lb" aria-label="Xem ảnh"><div class="bd"></div><img alt=""><form method="dialog"><button aria-label="Đóng">×</button></form></dialog>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
