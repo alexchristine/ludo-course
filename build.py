@@ -42,7 +42,7 @@ for c in certs:
     ids.add(c["id"]); slugs.add(c["slug"])
 for f in feedback:
     assert f["course"] in by_slug, f"Feedback {f['name']}: khoá '{f['course']}' không tồn tại"
-    assert os.path.exists(os.path.join(ROOT, "src", f["image"])), f"Thiếu ảnh {f['image']}"
+    if f.get("image"): assert os.path.exists(os.path.join(ROOT, "src", f["image"])), f"Thiếu ảnh {f['image']}"
 
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -143,7 +143,7 @@ def render_feedback(fbs):
     chips = '<button class="chip on" data-k="all">Tất cả</button>' + "".join(
         f'<button class="chip" data-k="{k}">Khoá {k}</button>' for k in cohorts)
     cards = []
-    for f in sorted(fbs, key=lambda x: (-x["cohort"], x["name"])):
+    for f in sorted(fbs, key=lambda x: (-x["cohort"], x["name"].startswith("Học viên ẩn danh"), x["name"])):
         if f is feat:
             continue
         proj = ""
@@ -160,13 +160,13 @@ def render_feedback(fbs):
 {more}{proj}
 <footer><span class="av">{initials(f['name'])}</span><span class="who"><span class="n">{e(f['name'])}</span>{role}</span>
 <span class="k">K{f['cohort']}</span></footer>
-<button class="src zoom" data-src="/{f['image']}">Xem bài đăng gốc</button>
+{f'<button class="src zoom" data-src="/{f["image"]}">Xem bài đăng gốc</button>' if f.get("image") else '<span class="src-note">Từ khảo sát cuối khoá</span>'}
 </article>""")
     return f"""<section id="feedback" class="fbsec">
 <h2 class="sec">Học viên nói gì</h2>
-<p class="fbintro">{len(fbs)} cảm nhận học viên tự đăng sau {len(cohorts)} khoá học.</p>
+<p class="fbintro">{len(fbs)} cảm nhận của học viên qua {len(cohorts)} khoá học.</p>
 {feat_html}
-<div class="chips" role="group" aria-label="Lọc theo khoá"><span class="pill" aria-hidden="true"></span>{chips}</div>
+{'<div class="chips" role="group" aria-label="Lọc theo khoá"><span class="pill" aria-hidden="true"></span>' + chips + '</div>' if len(cohorts) > 1 else ''}
 <div class="qs">{''.join(cards)}</div>
 </section>"""
 
