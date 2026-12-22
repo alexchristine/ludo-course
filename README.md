@@ -57,7 +57,7 @@ Cần: Python 3 + Pillow (`pip install pillow`) — chỉ dùng cho `add_cert.py
 
 Mẫu chứng chỉ: `cert/template.html` (A4 ngang). Chữ ký: PNG nền trong suốt trong `cert/signatures/`,
 khai báo ở `signers[].signature`. Vẽ lại toàn bộ sau khi đổi mẫu: `python3 cert/render.py`.
-7 chứng chỉ cũ (Thanh âm K1, Triết học K1) dùng ảnh gốc, không có `program` nên không bị vẽ lại.
+Chứng chỉ Triết học K1 (LS-TH1-01) vẫn dùng ảnh gốc, không có `program` nên không bị vẽ lại.
 
 ## Chuyển động
 

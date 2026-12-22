@@ -127,5 +127,26 @@
     "signature": "cert/signatures/vu-tri-hung.png"
    }
   ]
+ },
+ "thanh-am-k1": {
+  "course": "cam-tinh-thanh-am",
+  "cohort": 1,
+  "kind": "course",
+  "code": "TA1",
+  "date": "2026-04-18",
+  "date_note": "Khai giảng 28/02/2026, buổi cuối 18/04/2026 (Notion Class Operations)",
+  "blurb": "Khoá học về thẩm mỹ và kỹ năng làm việc với Audio trong Game: kể chuyện bằng âm thanh, lồng tiếng, hiệu ứng, âm nhạc, ngân sách và quản lý Audio.",
+  "signers": [
+   {
+    "name": "Đăng Lê",
+    "role": "Giảng viên · Audio Director",
+    "signature": "cert/signatures/dang-le.png"
+   },
+   {
+    "name": "Vũ Trí Hùng",
+    "role": "Sáng lập Ludo School",
+    "signature": "cert/signatures/vu-tri-hung.png"
+   }
+  ]
  }
 }

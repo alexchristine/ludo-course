@@ -68,7 +68,7 @@ def guilloche(w=1043, h=714, amp=3.2, band=8, step=9.0):
 def page_html(cert, program, course, template):
     d = date.fromisoformat(cert["completed"])
     url = f"{SITE}/chung-chi/{cert['slug']}/"
-    workshop = program["kind"] == "workshop"
+    workshop = program.get("kind") == "workshop"
     values = {
         "ID": e(cert["id"]),
         "EYEBROW": "Chứng nhận tham dự" if workshop else "Chứng chỉ hoàn thành",
