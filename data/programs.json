@@ -148,5 +148,26 @@
     "signature": "cert/signatures/vu-tri-hung.png"
    }
   ]
+ },
+ "pixelmancy-k1": {
+  "course": "pixelmancy",
+  "cohort": 1,
+  "kind": "course",
+  "code": "PX1",
+  "date": "2025-10-13",
+  "date_note": "Khai giảng tháng 8/2025, 8 buổi; khảo sát cuối khoá gửi 13/10/2025 (Hùng xác nhận ngày này)",
+  "blurb": "Lớp Pixel Art căn bản cho người chưa có nền tảng, phối hợp cùng Pixelmancer Studio: những kỹ thuật đặc trưng nhất của Pixel Art cho game.",
+  "signers": [
+   {
+    "name": "Trần Nhân Hậu",
+    "role": "Giảng viên · Pixelmancer Studio",
+    "signature": ""
+   },
+   {
+    "name": "Vũ Trí Hùng",
+    "role": "Sáng lập Ludo School",
+    "signature": "cert/signatures/vu-tri-hung.png"
+   }
+  ]
  }
 }
