@@ -1,0 +1,46 @@
+{
+  "_note": "Mỗi đợt cấp chứng chỉ là một program. Mã chứng chỉ = LS-<code>-<số thứ tự>. date: ngày hoàn thành in trên chứng chỉ. signers: người ký; signature là file trong cert/signatures (bỏ trống nếu chưa có).",
+  "dien-tu-k1": {
+    "course": "cam-tinh-dien-tu", "cohort": 1, "kind": "completion", "code": "DT1",
+    "date": "2025-03-19", "date_note": "Suy ra: GA-02 học thứ Tư từ 5/2/2025, 6 buổi + 1 buổi thảo luận",
+    "blurb": "Khoá học cảm thụ game qua lăng kính nghệ thuật, thiết kế và trải nghiệm tương tác: ngôn ngữ của game, động cơ người chơi, ngành công nghiệp game và vai trò nghệ thuật của game.",
+    "signers": [{"name": "Vũ Trí Hùng", "role": "Giảng viên · Sáng lập Ludo School", "signature": ""}]
+  },
+  "dien-tu-k2": {
+    "course": "cam-tinh-dien-tu", "cohort": 2, "kind": "completion", "code": "DT2",
+    "date": "2025-06-13", "date_note": "Suy ra: Mùa Hạ học thứ Sáu từ 2/5/2025, buổi 6 ngày 6/6, 7 tuần",
+    "blurb": "Khoá học cảm thụ game qua lăng kính nghệ thuật, thiết kế và trải nghiệm tương tác: ngôn ngữ của game, động cơ người chơi, ngành công nghiệp game và vai trò nghệ thuật của game.",
+    "signers": [{"name": "Vũ Trí Hùng", "role": "Giảng viên · Sáng lập Ludo School", "signature": ""}]
+  },
+  "dien-tu-k3": {
+    "course": "cam-tinh-dien-tu", "cohort": 3, "kind": "completion", "code": "DT3",
+    "date": "2025-09-19", "date_note": "Suy ra: Mùa Thu học thứ Sáu từ 1/8/2025, buổi 6 ngày 12/9",
+    "blurb": "Khoá học cảm thụ game qua lăng kính nghệ thuật, thiết kế và trải nghiệm tương tác: ngôn ngữ của game, động cơ người chơi, ngành công nghiệp game và vai trò nghệ thuật của game.",
+    "signers": [{"name": "Vũ Trí Hùng", "role": "Giảng viên · Sáng lập Ludo School", "signature": ""}]
+  },
+  "dien-tu-k4": {
+    "course": "cam-tinh-dien-tu", "cohort": 4, "kind": "completion", "code": "DT4",
+    "date": "2025-11-14", "date_note": "Suy ra: K4 học thứ Sáu từ 3/10/2025, 7 buổi",
+    "blurb": "Khoá học cảm thụ game qua lăng kính nghệ thuật, thiết kế và trải nghiệm tương tác: ngôn ngữ của game, động cơ người chơi, ngành công nghiệp game và vai trò nghệ thuật của game.",
+    "signers": [{"name": "Vũ Trí Hùng", "role": "Giảng viên · Sáng lập Ludo School", "signature": ""}]
+  },
+  "truyen-ke-k1": {
+    "course": "cam-tinh-truyen-ke", "cohort": 1, "kind": "completion", "code": "TK1",
+    "date": "2025-11-20", "date_note": "Email nhắc buổi 8 (buổi cuối) ngày 20/11/2025",
+    "blurb": "Khoá học phân tích và phê bình truyện kể cho người làm sáng tạo: đề tài, chủ đề và tư tưởng, ngôn ngữ nghệ thuật, cấu trúc truyện kể, tác giả và người tiếp nhận, liên văn bản.",
+    "signers": [{"name": "Th.S. Nguyễn Hoàng Dương", "role": "Giảng viên", "signature": ""}, {"name": "Vũ Trí Hùng", "role": "Sáng lập Ludo School", "signature": ""}]
+  },
+  "truyen-ke-k2": {
+    "course": "cam-tinh-truyen-ke", "cohort": 2, "kind": "completion", "code": "TK2",
+    "date": "2026-02-12", "date_note": "Suy ra: tài liệu buổi 8 gửi 15/2/2026, lớp học tối thứ Năm",
+    "blurb": "Khoá học phân tích và phê bình truyện kể cho người làm sáng tạo: đề tài, chủ đề và tư tưởng, ngôn ngữ nghệ thuật, cấu trúc truyện kể, tác giả và người tiếp nhận, liên văn bản.",
+    "signers": [{"name": "Th.S. Nguyễn Hoàng Dương", "role": "Giảng viên", "signature": ""}, {"name": "Vũ Trí Hùng", "role": "Sáng lập Ludo School", "signature": ""}]
+  },
+  "thanh-am-ws": {
+    "course": "cam-tinh-thanh-am", "cohort": 0, "kind": "workshop", "code": "TAW",
+    "label": "Workshop 01 & 02 · 06 và 13/12/2025",
+    "date": "2025-12-13", "date_note": "Workshop 01 thứ Bảy 6/12/2025, Workshop 02 thứ Bảy 13/12/2025",
+    "blurb": "Hai buổi workshop cùng Audio Director Đăng Lê: Vai trò của Audio trong Game và Kể chuyện bằng Audio.",
+    "signers": [{"name": "Đăng Lê", "role": "Diễn giả · Audio Director", "signature": "cert/signatures/dang-le.png"}, {"name": "Vũ Trí Hùng", "role": "Sáng lập Ludo School", "signature": ""}]
+  }
+}

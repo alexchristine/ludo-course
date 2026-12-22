@@ -21,6 +21,15 @@ def load(name):
 courses = load("courses.json")
 feedback = load("feedback.json")
 certs = load("certificates.json")
+programs = load("programs.json") if os.path.exists(os.path.join(ROOT, "data/programs.json")) else {}
+
+def is_ws(c):
+    return programs.get(c.get("program"), {}).get("kind") == "workshop"
+
+def cohort_label(c, short=False):
+    if is_ws(c):
+        return "Workshop"
+    return f"K{c['cohort']}" if short else f"Khoá {c['cohort']}"
 by_slug = {c["slug"]: c for c in courses}
 
 # ---- sanity checks -------------------------------------------------------
@@ -91,7 +100,7 @@ def cert_row(c):
     course = by_slug[c["course"]]
     return (f'<li data-q="{e((c["name"] + " " + c["id"] + " " + course["name"]).lower())}">'
             f'<a href="/chung-chi/{c["slug"]}/"><span class="n">{e(c["name"])}</span>'
-            f'<span class="m">{e(course["name"])} K{c["cohort"]} · {e(c["id"])}</span></a></li>')
+            f'<span class="m">{e(course["name"])} {cohort_label(c, True)} · {e(c["id"])}</span></a></li>')
 
 
 def paras(text):
@@ -220,7 +229,11 @@ for c in certs:
     course = by_slug[c["course"]]
     d = date.fromisoformat(c["completed"])
     url = f"{SITE}/chung-chi/{c['slug']}/"
-    cert_name = f"{course['name']} (Khoá {c['cohort']})"
+    ws = is_ws(c)
+    cert_name = f"{course['name']} ({cohort_label(c)})"
+    pdf = (f'<a class="btn" href="/{c["pdf"]}" download="Ludo-School-{c["id"]}.pdf">Tải PDF</a>'
+           if c.get("pdf") else "")
+    date_dt = "Ngày tham dự" if ws else "Ngày hoàn thành"
     li = ("https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME"
           f"&name={quote(cert_name)}&organizationName={quote('Ludo School')}"
           f"&issueYear={d.year}&issueMonth={d.month}&certUrl={quote(url, safe='')}&certId={quote(c['id'])}")
@@ -230,21 +243,23 @@ for c in certs:
 <div class="verified"><svg class="tick" viewBox="-60 -60 120 120" aria-hidden="true"></svg><span>Chứng chỉ hợp lệ, do Ludo School cấp</span></div>
 <h1>{e(c['name'])}</h1>
 <dl>
-<dt>Khoá học</dt><dd><a href="/{course['slug']}/">{e(course['name'])}</a> · Khoá {c['cohort']}</dd>
-<dt>Giảng viên</dt><dd>{e(course['instructor'])}</dd>
-<dt>Ngày hoàn thành</dt><dd>{vn_date(c['completed'])}</dd>
+<dt>{'Chương trình' if ws else 'Khoá học'}</dt><dd><a href="/{course['slug']}/">{e(course['name'])}</a> · {e(programs[c['program']].get('label', cohort_label(c)) if ws else cohort_label(c))}</dd>
+<dt>{'Diễn giả' if ws else 'Giảng viên'}</dt><dd>{e(programs[c['program']]['signers'][0]['name'] if ws else course['instructor'])}</dd>
+<dt>{date_dt}</dt><dd>{vn_date(c['completed'])}</dd>
 <dt>Mã chứng chỉ</dt><dd><code>{e(c['id'])}</code></dd>
 <dt>Đường dẫn</dt><dd><code class="url">{e(url)}</code></dd>
 </dl>
 <div class="actions">
 <a class="btn primary" href="{e(li)}" target="_blank" rel="noopener">Thêm vào LinkedIn</a>
-<a class="btn" href="/{c['image']}" download="Ludo-School-{c['id']}.jpg">Tải ảnh chứng chỉ</a>
+<a class="btn" href="/{c['image']}" download="Ludo-School-{c['id']}.jpg">Tải ảnh</a>
+{pdf}
 <button class="btn copy" data-copy="{e(url)}"><span class="ic" aria-hidden="true"><svg class="cp" viewBox="-20 -20 40 40"><rect x="-13" y="-15" width="18" height="20" rx="3"/><rect x="-5" y="-6" width="18" height="20" rx="3"/></svg><svg class="ok" viewBox="-20 -20 40 40"><path d="M-12 0.5-3.6 8.9 12.8-8.7"/></svg></span><span class="lbl">Sao chép đường dẫn</span><span class="tip" aria-hidden="true">Đã sao chép</span><span class="sr" role="status"></span></button>
 </div>
 </article>"""
     write(f"chung-chi/{c['slug']}/index.html",
           page(f"Chứng chỉ {course['name']} · {c['name']}", body,
-               desc=f"{c['name']} đã hoàn thành khoá {course['name']} (Khoá {c['cohort']}) của Ludo School ngày {vn_date(c['completed'])}.",
+               desc=(f"{c['name']} đã tham dự workshop {course['name']} của Ludo School ngày {vn_date(c['completed'])}." if ws else
+                     f"{c['name']} đã hoàn thành khoá {course['name']} ({cohort_label(c)}) của Ludo School ngày {vn_date(c['completed'])}."),
                path=f"/chung-chi/{c['slug']}/", image="/" + c["image"], robots="noindex"))
 
 # ---- 404 -----------------------------------------------------------------

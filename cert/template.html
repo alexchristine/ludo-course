@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Display;src:url(fonts/Montserrat.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:BVP;src:url(fonts/BeVietnamPro-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:BVP;src:url(fonts/BeVietnamPro-SemiBold.woff2) format("woff2");font-weight:600}
+@font-face{font-family:Cormorant;font-weight:600;src:url(fonts/cormorant-garamond-vietnamese-600-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Cormorant;font-weight:600;src:url(fonts/cormorant-garamond-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Cormorant;font-weight:600;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Cormorant;font-weight:500;font-style:italic;src:url(fonts/cormorant-garamond-vietnamese-500-italic.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Cormorant;font-weight:500;font-style:italic;src:url(fonts/cormorant-garamond-latin-ext-500-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Cormorant;font-weight:500;font-style:italic;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@page{size:297mm 210mm;margin:0}
+:root{--ink:#1a1a1a;--muted:#6b645b;--paper:#f6f1e7;--line:#d9cdb8;--accent:#c84e00;--accent-d:#a64200}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1123px;height:794px}
+body{font-variant-numeric:lining-nums;background:var(--paper);color:var(--ink);font-family:BVP,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{position:relative;width:1123px;height:794px;overflow:hidden;background:var(--paper)}
+.frame{position:absolute;inset:26px;border:1.6px solid var(--ink)}
+.frame::after{content:"";position:absolute;inset:6px;border:.6px solid var(--ink);opacity:.55}
+.band{position:absolute;left:26px;right:26px;bottom:26px;height:9px;background:var(--accent)}
+.corner{position:absolute;width:18px;height:18px;border:1.6px solid var(--ink);background:var(--paper)}
+.corner.tl{left:17px;top:17px}.corner.tr{right:17px;top:17px}.corner.bl{left:17px;bottom:17px}.corner.br{right:17px;bottom:17px}
+.inner{position:absolute;inset:58px 76px 62px;display:flex;flex-direction:column}
+.head{display:flex;justify-content:space-between;align-items:flex-start}
+.logo{height:30px;display:block}
+.cid{text-align:right;font-family:Display;font-weight:700;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);line-height:1.6}
+.cid b{display:block;font-family:Display;font-weight:700;font-size:14px;letter-spacing:.08em;color:var(--ink)}
+.main{text-align:center;flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:18px}
+.eyebrow{font-family:Display;font-weight:700;font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--accent-d)}
+.eyebrow::before,.eyebrow::after{content:"";display:inline-block;width:44px;height:1px;background:var(--accent);vertical-align:middle;margin:0 16px 3px}
+.lead{font-family:Cormorant;font-style:italic;font-weight:500;font-size:23px;color:var(--muted);margin-top:22px}
+.name{font-family:Cormorant;font-weight:600;font-size:80px;line-height:1.05;margin:4px auto 0;white-space:nowrap;display:inline-block;padding:0 24px 10px;border-bottom:1px solid var(--line);min-width:520px}
+.did{font-size:15px;color:var(--muted);margin-top:18px}
+.course{font-family:Display;font-weight:800;font-size:27px;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+.cohort{font-family:Display;font-weight:700;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-d);margin-top:8px}
+.blurb{font-size:14px;line-height:1.6;color:#4a443d;max-width:700px;margin:14px auto 0;text-wrap:balance}
+.foot{display:grid;grid-template-columns:1.35fr 140px 1fr;align-items:end;gap:20px}
+.signers{display:flex;gap:34px;align-items:flex-end}
+.signer{min-width:170px}
+.signer .sig{height:62px;display:flex;align-items:flex-end;margin-bottom:4px}
+.signer .sig img{max-height:62px;max-width:190px}
+.signer .nm{font-family:Cormorant;font-weight:600;font-size:21px;line-height:1.1;white-space:nowrap;padding-top:6px;border-top:1px solid var(--ink)}
+.signer.nosig .nm{border-top:0;padding-top:0}
+.signer .rl{font-family:Display;font-weight:700;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.seal{justify-self:center;width:128px;height:128px;position:relative;margin-bottom:-6px}
+.seal svg{position:absolute;inset:0;width:100%;height:100%}
+.seal img{position:absolute;left:50%;top:50%;width:62px;transform:translate(-50%,-56%)}
+.seal .yr{position:absolute;left:0;right:0;top:79px;text-align:center;font-family:Display;font-weight:800;font-size:10px;letter-spacing:.14em;color:var(--accent-d)}
+.verify{justify-self:end;display:flex;gap:14px;align-items:flex-end;text-align:right}
+.verify .meta{font-size:11px;color:var(--muted);line-height:1.5}
+.verify .meta .lbl{font-family:Display;font-weight:700;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.verify .meta .d{font-family:Cormorant;font-weight:600;font-size:21px;color:var(--ink);line-height:1.15;margin-bottom:8px}
+.verify .meta .u{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;color:var(--ink);max-width:230px;word-break:break-all}
+.qr{width:92px;height:92px;flex:none;background:#fff;padding:4px;border:1px solid var(--line)}
+.qr svg{width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="frame"></div>
+  <div class="band"></div>
+  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+  <div class="inner">
+    <div class="head">
+      <img class="logo" src="logo.png" alt="Ludo School">
+      <div class="cid">Mã chứng chỉ<b>{{ID}}</b></div>
+    </div>
+    <div class="main">
+      <div class="eyebrow">{{EYEBROW}}</div>
+      <div class="lead">Trân trọng chứng nhận</div>
+      <div class="name" id="name">{{NAME}}</div>
+      <div class="did">{{DID}}</div>
+      <div class="course">{{COURSE}}</div>
+      <div class="cohort">{{COHORT}}</div>
+      <p class="blurb">{{BLURB}}</p>
+    </div>
+    <div class="foot">
+      <div class="signers">{{SIGNERS}}</div>
+      <div class="seal">
+        <svg viewBox="-64 -64 128 128" aria-hidden="true">
+          <defs><path id="ring" d="M0,-49 a49,49 0 1,1 -0.01,0"/></defs>
+          <circle r="62" fill="none" stroke="#c84e00" stroke-width="1.4"/>
+          <circle r="38" fill="none" stroke="#c84e00" stroke-width=".8"/>
+          <text font-family="Display" font-weight="700" font-size="9" fill="#a64200"><textPath href="#ring" textLength="300" lengthAdjust="spacing">LUDO SCHOOL · COURSE.LUDO.SCHOOL ·</textPath></text>
+        </svg>
+        <img src="emblem.png" alt="">
+        <div class="yr">{{YEAR}}</div>
+      </div>
+      <div class="verify">
+        <div class="meta">
+          <div class="lbl">{{DATELABEL}}</div>
+          <div class="d">{{DATE}}</div>
+          <div class="lbl">Xác thực tại</div>
+          <div class="u">{{URL}}</div>
+        </div>
+        <div class="qr">{{QR}}</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// Shrink long names to fit one line.
+const n=document.getElementById('name');let s=80;
+while(n.scrollWidth>860&&s>40){s-=2;n.style.fontSize=s+'px';}
+</script>
+</body>
+</html>

@@ -42,6 +42,23 @@ Thêm khoá mới: thêm một mục vào `data/courses.json` (có `code` 2 ch�
 
 Cần: Python 3 + Pillow (`pip install pillow`) — chỉ dùng cho `add_cert.py`.
 
+## Cấp chứng chỉ cho lớp mới
+
+1. Thêm lớp vào `data/programs.json` (khoá = `<khoá-học>-k<N>`, vd. `dien-tu-k5`):
+   `course`, `cohort`, `code` (vd. `DT5`), `date` (ngày buổi cuối, YYYY-MM-DD), `blurb`, `signers`.
+   Workshop thì thêm `"kind": "workshop"` và `"label"`.
+2. Xuất danh sách học viên ra `.csv` (cần cột `Họ tên`) hoặc `.txt` mỗi dòng một tên.
+   **Không** để file này trong repo (repo công khai).
+3. `python3 scripts/issue.py dien-tu-k5 ~/Downloads/k5.csv`
+   → chuẩn hoá tên, cấp mã `LS-DT5-NN`, vẽ ảnh JPG + PDF, build lại site, in bảng tên/mã/link.
+   Tên thiếu (một chữ, email, biệt danh) bị bỏ qua và được liệt kê để sửa.
+4. Sửa tên sau khi cấp: `python3 scripts/fix_name.py LS-DT5-03 "Tên đúng"` (URL đổi theo tên).
+5. Commit + push; Pages cập nhật sau 1–2 phút.
+
+Mẫu chứng chỉ: `cert/template.html` (A4 ngang). Chữ ký: PNG nền trong suốt trong `cert/signatures/`,
+khai báo ở `signers[].signature`. Vẽ lại toàn bộ sau khi đổi mẫu: `python3 cert/render.py`.
+7 chứng chỉ cũ (Thanh âm K1, Triết học K1) dùng ảnh gốc, không có `program` nên không bị vẽ lại.
+
 ## Chuyển động
 
 `src/assets/site.js` chuyển 9 component từ repo riêng `ui-motion-kit` (React + Motion) sang JS thuần, giữ nguyên thông số lò xo và thời lượng: PressDown (nút), CopyFeedback (sao chép link chứng chỉ), HandDrawnTick (nhãn "Chứng chỉ hợp lệ"), FilterChips (lọc feedback theo khoá), SoftFocusDialog (phóng to ảnh), PlaceholderRoll, ClearField, NoResults (tra cứu chứng chỉ), NotFound (trang 404). Mọi hiệu ứng nhảy thẳng tới trạng thái cuối khi máy bật giảm chuyển động.
