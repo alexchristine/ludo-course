@@ -306,6 +306,12 @@ for c in certs:
                      f"{c['name']} đã hoàn thành khoá {course['name']} ({cohort_label(c)}) của Ludo School ngày {vn_date(c['completed'])}."),
                path=f"/chung-chi/{c['slug']}/", image="/" + c["image"], robots="noindex"))
 
+# ---- redirects (certificate reissued under another slug) ------------------
+for old, new in load("redirects.json").items():
+    assert old not in slugs and new in slugs, f"Chuyển hướng sai: {old} → {new}"
+    to = f"{SITE}/chung-chi/{new}/"
+    write(f"chung-chi/{old}/index.html", f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={to}"><link rel="canonical" href="{to}"><title>Chứng chỉ đã chuyển · Ludo School</title></head><body><a href="{to}">Chứng chỉ đã chuyển sang đường dẫn mới</a></body></html>')
+
 # ---- 404 -----------------------------------------------------------------
 write("404.html", page("Không tìm thấy trang", """<div class="nf" aria-hidden="true">
 <span class="bar" style="top:20px;width:194px"></span><span class="bar" style="top:50px;width:301px"></span><span class="bar" style="top:80px;width:258px"></span><span class="bar" style="top:110px;width:322px"></span><span class="bar" style="top:141px;width:172px"></span>

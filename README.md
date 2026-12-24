@@ -52,6 +52,7 @@ Cần: Python 3 + Pillow (`pip install pillow`) — chỉ dùng cho `add_cert.py
 3. `python3 scripts/issue.py dien-tu-k5 ~/Downloads/k5.csv`
    → chuẩn hoá tên, cấp mã `LS-DT5-NN`, vẽ ảnh JPG + PDF, build lại site, in bảng tên/mã/link.
    Tên thiếu (một chữ, email, biệt danh) bị bỏ qua và được liệt kê để sửa.
+   Chứng chỉ cấp lại dưới slug khác: thêm `"slug cũ": "slug mới"` vào `data/redirects.json` để link cũ tự chuyển.
 4. Sửa tên sau khi cấp: `python3 scripts/fix_name.py LS-DT5-03 "Tên đúng"` (URL đổi theo tên).
 5. Commit + push; Pages cập nhật sau 1–2 phút.
 
